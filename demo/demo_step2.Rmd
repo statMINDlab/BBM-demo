@@ -1,6 +1,6 @@
 ---
 title: "`BayesBrainMap` step 2 demo: subject-level brain mapping"
-author: "Nohelia Da Silva Sanchez, Diego Derman, Saige Rutherford, Damon D. Pham, Ellyn Butler, Mary Beth Nebel, Amanda F. Mejia"
+author: "Diego Derman, Nohelia Da Silva Sanchez, Saige Rutherford, Damon D. Pham, Ellyn Butler, Mary Beth Nebel, Amanda F. Mejia"
 output:
   bookdown::html_document2:
     toc: false
@@ -22,7 +22,8 @@ library(magrittr)
 library(knitr)
 library(BayesBrainMap)
 library(ciftiTools)
-wb_path <- "C:/Users/diego/Downloads/workbench-windows64-v2.1.0/workbench/bin_windows64"
+#wb_path <- "C:/Users/diego/Downloads/workbench-windows64-v2.1.0/workbench/bin_windows64"
+wb_path <- "/geode3/home/u020/dderman/Quartz/Downloads/workbench/bin_rh_linux64/"
 ciftiTools.setOption("wb_path", wb_path)
 
 # setup environment
@@ -64,7 +65,7 @@ phe = "combined"
 
 ## Bayesian Brain Mapping Overview
 
-This demo accompanies the manuscript "Bayesian brain mapping: population-informed individualized functional topography and connectivity" ([Da Silva Sanchez et al., 2026](https://arxiv.org/abs/2602.01551v1)), which provides a comprehensive introduction to Bayesian Brain Mapping (BBM).
+This demo accompanies the manuscript "Bayesian brain mapping: population-informed individualized functional topography and connectivity" ([Derman et al., 2026](https://doi.org/10.1162/IMAG.a.1411)), which provides a comprehensive introduction to Bayesian Brain Mapping (BBM).
 Briefly, there are two steps to performing BBM, both implemented in the `BayesBrainMap` R package: *(1) prior estimation* and *(2) model fitting*.
 
 In this demo we will walk through the code for the second step. If you aim to calculated your own prior, or want to understand how prior estimation works, please revisit `demo_step1`, available in the same repository.
@@ -256,13 +257,14 @@ for (i in seq_len(Q)) {
 ```
 
 ```{r, eval=FALSE, echo=FALSE}
-for (i in seq_len(Q)) {
+#for (i in seq_len(Q)) {
+for (i in default_idx$Yeo17) {
   label_name <- rownames(prior$template_parc_table)[prior$template_parc_table$Key == i]
   title <- paste0(template, " ", label_name, " SE (1 session)")
   fname <- file.path(dir_data, "posteriors", subid, template, "posterior_plots",
                      paste0("posterior_", template, "_", label_name))
   plot(bMap_1, idx = i, stat = "se", title = title,
-     fname_suffix="idx", fname=fname, zlim=c(0.015, 0.023))
+     fname_suffix="idx", fname=fname, zlim=c(0.025, 0.035))
 }
 ```
 
